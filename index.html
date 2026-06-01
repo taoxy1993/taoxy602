@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>夏天的风 · 给最可爱的602小仙女</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@200;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ocean-deep: #0a1628;
+    --ocean-dark: #0d2137;
+    --ocean-mid: #134074;
+    --ocean-light: #1a6fb5;
+    --ocean-foam: #79c2d0;
+    --ocean-sparkle: #b4e4f7;
+    --sand-warm: #f5deb3;
+    --heart-pink: #ff6b9d;
+    --heart-rose: #c44569;
+    --gold: #ffd700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--ocean-deep);
+    color: #e0f0ff;
+    font-family: 'Noto Serif SC', 'ZCOOL XiaoWei', serif;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><text y='20' font-size='20'>🐚</text></svg>"), auto;
+  }
+
+  /* ===== 星空背景 ===== */
+  #stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== 飘浮的心心 ===== */
+  .floating-hearts {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heart-float {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    font-size: 20px;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(0.5); }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(360deg) scale(1.2); }
+  }
+
+  /* ===== 主内容区 ===== */
+  .content {
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ===== Hero Section ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 50% 80%, rgba(26, 111, 181, 0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 50%, rgba(121, 194, 208, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(19, 64, 116, 0.2) 0%, transparent 50%);
+    z-index: -1;
+  }
+
+  .hero-date {
+    font-size: 1.1rem;
+    color: var(--ocean-foam);
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInDown 1.5s ease 0.5s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    background: linear-gradient(135deg, var(--ocean-sparkle), #fff, var(--ocean-foam));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 1s forwards;
+    text-shadow: 0 0 40px rgba(180, 228, 247, 0.3);
+  }
+
+  .hero-subtitle {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--ocean-foam);
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 1.5s forwards;
+    margin-bottom: 30px;
+  }
+
+  .hero-poem {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+    line-height: 2.2;
+    color: rgba(180, 228, 247, 0.8);
+    max-width: 500px;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease 2s forwards;
+  }
+
+  .hero-poem .line {
+    display: block;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+  }
+
+  .hero-poem .line:nth-child(1) { animation-delay: 2.2s; }
+  .hero-poem .line:nth-child(2) { animation-delay: 2.6s; }
+  .hero-poem .line:nth-child(3) { animation-delay: 3.0s; }
+  .hero-poem .line:nth-child(4) { animation-delay: 3.4s; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: fadeInUp 1s ease 4s forwards, bounce 2s ease-in-out 5s infinite;
+    font-size: 0.85rem;
+    color: var(--ocean-foam);
+    letter-spacing: 3px;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--ocean-foam), transparent);
+    margin: 10px auto 0;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ===== 浪漫长信 Section ===== */
+  .love-letter {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    position: relative;
+  }
+
+  .letter-container {
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+  }
+
+  .letter-card {
+    background: linear-gradient(145deg, rgba(13, 33, 55, 0.9), rgba(19, 64, 116, 0.6));
+    border: 1px solid rgba(121, 194, 208, 0.2);
+    border-radius: 20px;
+    padding: 50px 40px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(180, 228, 247, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .letter-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(121, 194, 208, 0.05) 0%, transparent 50%);
+    animation: shimmer 8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: translateX(-10%) translateY(-10%); }
+    50% { transform: translateX(10%) translateY(10%); }
+  }
+
+  .letter-stamp {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2rem;
+    opacity: 0.8;
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .letter-greeting {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--ocean-sparkle);
+    margin-bottom: 25px;
+  }
+
+  .letter-body {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    line-height: 2.4;
+    color: rgba(224, 240, 255, 0.85);
+    text-align: justify;
+  }
+
+  .letter-body p {
+    margin-bottom: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+  }
+
+  .letter-body p.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .letter-sign {
+    text-align: right;
+    margin-top: 30px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.3rem;
+    color: var(--heart-pink);
+  }
+
+  /* ===== 海洋情话 Section ===== */
+  .ocean-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+  }
+
+  .section-title {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    background: linear-gradient(135deg, var(--ocean-foam), var(--ocean-sparkle));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 60px;
+    text-align: center;
+  }
+
+  .sea-glass-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .sea-glass {
+    background: linear-gradient(135deg,
+      rgba(19, 64, 116, 0.5),
+      rgba(26, 111, 181, 0.4));
+    border: 1px solid rgba(121, 194, 208, 0.15);
+    border-radius: 20px;
+    padding: 35px 25px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .sea-glass:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(26, 111, 181, 0.3);
+    border-color: rgba(121, 194, 208, 0.4);
+  }
+
+  .sea-glass::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(180, 228, 247, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .sea-glass:hover::after {
+    left: 100%;
+  }
+
+  .sea-glass-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .sea-glass-text {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: 1rem;
+    line-height: 2;
+    color: rgba(224, 240, 255, 0.8);
+  }
+
+  .sea-glass-hidden {
+    display: none;
+    margin-top: 15px;
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 1.2rem;
+    color: var(--heart-pink);
+    animation: fadeInUp 0.5s ease;
+  }
+
+  .sea-glass.revealed .sea-glass-hidden {
+    display: block;
+  }
+
+  /* ===== 夏天的风 Section ===== */
+  .wind-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    overflow: hidden;
+  }
+
+  .wind-lines {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wind-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ocean-foam), transparent);
+    opacity: 0.15;
+    animation: windBlow linear infinite;
+  }
+
+  @keyframes windBlow {
+    0% { transform: translateX(-100%); opacity: 0; }
+    20% { opacity: 0.15; }
+    80% { opacity: 0.15; }
+    100% { transform: translateX(100vw); opacity: 0; }
+  }
+
+  .wind-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 600px;
+  }
+
+  .lyrics-container {
+    margin-top: 40px;
+    position: relative;
+  }
+
+  .lyric-line {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    line-height: 2.5;
+    color: rgba(180, 228, 247, 0.6);
+    transition: all 0.5s ease;
+  }
+
+  .lyric-line.active {
+    color: var(--ocean-sparkle);
+    transform: scale(1.05);
+    text-shadow: 0 0 20px rgba(180, 228, 247, 0.3);
+  }
+
+  /* ===== 点击烟花效果 ===== */
+  .firework {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: sparkFly 1s ease-out forwards;
+  }
+
+  @keyframes sparkFly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  /* ===== 音乐播放器 ===== */
+  .music-player {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .music-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(121, 194, 208, 0.4);
+    background: rgba(13, 33, 55, 0.9);
+    backdrop-filter: blur(10px);
+    color: var(--ocean-foam);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .music-btn:hover {
+    border-color: var(--ocean-sparkle);
+    box-shadow: 0 0 20px rgba(121, 194, 208, 0.3);
+    transform: scale(1.1);
+  }
+
+  .music-btn.playing {
+    animation: rotate 4s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .music-tip {
+    font-size: 0.75rem;
+    color: var(--ocean-foam);
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    background: rgba(13, 33, 55, 0.9);
+    padding: 5px 12px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+  }
+
+  .music-player:hover .music-tip {
+    opacity: 1;
+  }
+
+  /* ===== 海浪动画 ===== */
+  .waves {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+  }
+
+  .wave svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .wave:nth-child(1) {
+    animation: waveMove1 8s ease-in-out infinite;
+    opacity: 0.3;
+  }
+
+  .wave:nth-child(2) {
+    animation: waveMove2 10s ease-in-out infinite;
+    opacity: 0.2;
+  }
+
+  .wave:nth-child(3) {
+    animation: waveMove3 12s ease-in-out infinite;
+    opacity: 0.15;
+  }
+
+  @keyframes waveMove1 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(2%) translateY(-5px); }
+  }
+
+  @keyframes waveMove2 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-2%) translateY(-8px); }
+  }
+
+  @keyframes waveMove3 {
+    0%, 100% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(1.5%) translateY(-4px); }
+  }
+
+  /* ===== 最终 Section ===== */
+  .final-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px 200px;
+    position: relative;
+  }
+
+  .final-heart {
+    font-size: 4rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin-bottom: 30px;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+  }
+
+  .final-text {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    background: linear-gradient(135deg, var(--heart-pink), var(--ocean-sparkle), var(--heart-pink));
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease-in-out infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .final-sub {
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(180, 228, 247, 0.6);
+    margin-top: 20px;
+  }
+
+  /* ===== 互动提示 ===== */
+  .interact-hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    font-size: 0.8rem;
+    color: rgba(180, 228, 247, 0.5);
+    letter-spacing: 2px;
+    animation: fadeInDown 1s ease 4.5s forwards;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 640px) {
+    .letter-card { padding: 35px 25px; }
+    .sea-glass-grid { grid-template-columns: 1fr; }
+    .music-player { bottom: 15px; right: 15px; }
+    .music-btn { width: 42px; height: 42px; font-size: 1rem; }
+  }
+
+  /* ===== 滚动显示 ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== 水母光晕 ===== */
+  .jellyfish-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.08;
+    transition: transform 0.3s ease;
+  }
+
+  .jellyfish-glow.g1 {
+    background: var(--ocean-light);
+    top: 20%;
+    left: 10%;
+    animation: drift1 15s ease-in-out infinite;
+  }
+
+  .jellyfish-glow.g2 {
+    background: var(--ocean-foam);
+    bottom: 20%;
+    right: 10%;
+    animation: drift2 18s ease-in-out infinite;
+  }
+
+  .jellyfish-glow.g3 {
+    background: var(--heart-pink);
+    top: 50%;
+    left: 50%;
+    opacity: 0.04;
+    animation: drift3 20s ease-in-out infinite;
+  }
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(50px, -30px); }
+    66% { transform: translate(-30px, 40px); }
+  }
+
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(-40px, 30px); }
+    66% { transform: translate(30px, -50px); }
+  }
+
+  @keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -40px) scale(1.2); }
+  }
+
+  /* ===== 照片墙 Section ===== */
+  .gallery-section {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+  }
+
+  .gallery-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3/4;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(26, 111, 181, 0.35),
+                0 0 0 1px rgba(121, 194, 208, 0.15);
+    background: rgba(13, 33, 55, 0.6);
+    backdrop-filter: blur(10px);
+  }
+
+  .gallery-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  .gallery-slide.active {
+    opacity: 1;
+  }
+
+  .gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 照片上的渐变遮罩 + 标题 */
+  .gallery-slide::after {
+    content: attr(data-caption);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 25px 25px;
+    background: linear-gradient(to top, rgba(10, 22, 40, 0.85) 0%, transparent 100%);
+    font-family: 'ZCOOL XiaoWei', serif;
+    font-size: 1rem;
+    color: var(--ocean-foam);
+    line-height: 1.6;
+  }
+
+  /* 照片底部指示器 */
+  .gallery-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+    justify-content: center;
+    max-width: 200px;
+  }
+
+  .gallery-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(121, 194, 208, 0.25);
+    border: 1px solid rgba(121, 194, 208, 0.3);
+    cursor: pointer;
+    transition: all 0.4s ease;
+  }
+
+  .gallery-dot.active {
+    background: var(--ocean-sparkle);
+    box-shadow: 0 0 8px rgba(180, 228, 247, 0.5);
+    transform: scale(1.3);
+  }
+
+  /* 装饰性相框光晕 */
+  .gallery-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(121, 194, 208, 0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- 星空 -->
+<canvas id="stars-canvas"></canvas>
+
+<!-- 水母光晕 -->
+<div class="jellyfish-glow g1"></div>
+<div class="jellyfish-glow g2"></div>
+<div class="jellyfish-glow g3"></div>
+
+<!-- 飘浮的心 -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- ===== 主内容 ===== -->
+<div class="content">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-date">⊱ ──── 2026.06.01 ──── ⊰</div>
+    <h1 class="hero-title">夏天的风</h1>
+    <p class="hero-subtitle">温柔地吹过你的脸庞</p>
+    <div class="hero-poem">
+      <span class="line">沿着东西涌的海岸线</span>
+      <span class="line">我们手牵着手，听浪花诉说关于蓝色星球的秘密</span>
+      <span class="line">整个夏天都变成你爱的蓝色</span>
+    </div>
+    <div class="scroll-hint">向下探索</div>
+  </section>
+
+  <!-- 情书 -->
+  <section class="love-letter">
+    <div class="letter-container reveal">
+      <div class="letter-card">
+        <div class="letter-stamp">💌</div>
+        <div class="letter-greeting">致我最可爱的602小仙女：</div>
+        <div class="letter-body">
+          <p>今天是六一儿童节，属于你的节日。</p>
+          <p>在我心里，你永远都是那个最可爱的小仙女，值得世界上所有的温柔和浪漫。不管世界多大，你永远是我最想守护的那颗星。</p>
+          <p>你知道吗？每当我看到大海，就会想起你。因为大海是蓝色的，而你的眼睛里，也装着一整片海洋。那片海洋里有潮汐、有星光、有我所有的心动。</p>
+          <p>我喜欢夏天的风，不是因为风本身有多好，而是因为风吹来的时候，总会让我想起你笑起来的样子——比夏天的阳光还要温暖，比海风还要温柔。</p>
+          <p>谢谢你出现在我的生命里，让我的世界从黑白变成了彩色，从安静变成了有回响的海浪声。</p>
+          <p>以后每一个夏天，每一片海，每一阵风，我都要和你一起。</p>
+        </div>
+        <div class="letter-sign">
+          永远爱你的小陶 💙
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片墙 -->
+  <section class="gallery-section">
+    <h2 class="section-title reveal">最美的风景是你</h2>
+    <div class="gallery-carousel reveal" id="galleryCarousel">
+      <div class="gallery-glow"></div>
+      <!--
+        使用方法：把照片放到 photos/ 文件夹，然后修改下面的 src 路径
+        data-caption 是照片底部显示的文字说明
+      -->
+      <div class="gallery-slide active" data-caption="2020年1月1日，缘分让你我相遇！">
+        <img loading="lazy" src="photes/IMG_6008.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="你的笑容，是整个夏日最温柔的光！">
+        <img loading="lazy" src="photes/IMG_6010.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="蓝色是你的颜色，海是你的主场！">
+        <img loading="lazy" src="photes/IMG_6006.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="花开盛夏，你是最耀眼的风景！">
+        <img loading="lazy" src="photes/IMG_6009.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="穿汉服的你，比古画里还要好看！">
+        <img loading="lazy" src="photes/IMG_6001.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="莲花山上绿茵草地，枕着你就是最好的梦！">
+        <img loading="lazy" src="photes/IMG_6007.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="大家都在看风景的时候，其实我在看你！">
+        <img loading="lazy" src="photes/IMG_6002.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="我的人生中，最美的一次生日！">
+        <img loading="lazy" src="photes/IMG_6003.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="吃再辣的烤猪蹄，也比不上你的回眸一笑！">
+        <img loading="lazy" src="photes/IMG_6005.jpg" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="地铁上穿着汉服，是全世界最酷的情侣！">
+        <img loading="lazy" src="photes/IMG_6012.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="一日三餐有你相伴，闲暇工作倍思佳人！">
+        <img loading="lazy" src="photes/IMG_6015.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="双月湾的海风，我们一起吹了两次！">
+        <img loading="lazy" src="photes/IMG_6013.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="小仙女还记得吗？我在天上跟你求婚，你不答应我就跳下去！">
+        <img loading="lazy" src="photes/IMG_6014.JPG" alt="最美的你">
+      </div>
+      <div class="gallery-slide" data-caption="小仙女，六一节日快乐！">
+        <img loading="lazy" src="photes/IMG_6011.JPG" alt="最美的你">
+      </div>
+    </div>
+    <div class="gallery-dots reveal" id="galleryDots">
+      <div class="gallery-dot active" onclick="goToSlide(0)"></div>
+      <div class="gallery-dot" onclick="goToSlide(1)"></div>
+      <div class="gallery-dot" onclick="goToSlide(2)"></div>
+      <div class="gallery-dot" onclick="goToSlide(3)"></div>
+      <div class="gallery-dot" onclick="goToSlide(4)"></div>
+      <div class="gallery-dot" onclick="goToSlide(5)"></div>
+      <div class="gallery-dot" onclick="goToSlide(6)"></div>
+      <div class="gallery-dot" onclick="goToSlide(7)"></div>
+      <div class="gallery-dot" onclick="goToSlide(8)"></div>
+      <div class="gallery-dot" onclick="goToSlide(9)"></div>
+      <div class="gallery-dot" onclick="goToSlide(10)"></div>
+      <div class="gallery-dot" onclick="goToSlide(11)"></div>
+      <div class="gallery-dot" onclick="goToSlide(12)"></div>
+      <div class="gallery-dot" onclick="goToSlide(13)"></div>
+    </div>
+  </section>
+
+  <!-- 海洋情话 -->
+  <section class="ocean-section">
+    <h2 class="section-title reveal">来自深蓝的情话</h2>
+    <div class="sea-glass-grid">
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🌊</span>
+        <div class="sea-glass-text">你知道吗，海水是咸的，因为大海也在想你的时候偷偷哭过。</div>
+        <div class="sea-glass-hidden">我想你的时候，连风都知道。</div>
+      </div>
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🐚</span>
+        <div class="sea-glass-text">把耳朵贴在海螺上听到的不是海声，是我想对你说的话的回音。</div>
+        <div class="sea-glass-hidden">那句话是：我喜欢你。</div>
+      </div>
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🐋</span>
+        <div class="sea-glass-text">鲸鱼在深海唱歌能传千里，而我在人海中只听得见你的声音。</div>
+        <div class="sea-glass-hidden">你是我的52赫兹。</div>
+      </div>
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🏝️</span>
+        <div class="sea-glass-text">如果整个世界是大海，那我只想做你的岛屿，永远等你靠岸。</div>
+        <div class="sea-glass-hidden">你是我的归途。</div>
+      </div>
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🐠</span>
+        <div class="sea-glass-text">鱼的记忆只有七秒，但我的记忆里全是你，翻来覆去都是。</div>
+        <div class="sea-glass-hidden">每一秒都在重新爱上你。</div>
+      </div>
+      <div class="sea-glass reveal" onclick="this.classList.toggle('revealed')">
+        <span class="sea-glass-icon">🌅</span>
+        <div class="sea-glass-text">最美的不是海上的日出，而是你看见日出时眼里闪烁的光。</div>
+        <div class="sea-glass-hidden">那道光，照亮了我的整个世界。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 夏天的风 -->
+  <section class="wind-section">
+    <div class="wind-lines" id="windLines"></div>
+    <div class="wind-content reveal">
+      <h2 class="section-title" style="text-align:center;">夏天的风</h2>
+      <div class="lyrics-container" id="lyricsContainer">
+        <div class="lyric-line">七月的风懒懒的</div>
+        <div class="lyric-line">连云都变热热的</div>
+        <div class="lyric-line">不久后天闷闷的</div>
+        <div class="lyric-line">一阵云后雨下过</div>
+        <div class="lyric-line" style="margin-top:15px;">Woo Yeah Yeah</div>
+        <div class="lyric-line">温度 慢慢升起</div>
+        <div class="lyric-line">想念 变得不安静</div>
+        <div class="lyric-line" style="margin-top:15px;">夏天的风 正暖暖吹过</div>
+        <div class="lyric-line">穿过头发 穿过耳朵</div>
+        <div class="lyric-line">你和我的夏天</div>
+        <div class="lyric-line">风轻轻说着</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最终 -->
+  <section class="final-section">
+    <div class="final-heart reveal">💙</div>
+    <div class="final-text reveal">你是我夏天的风，也是我永远的蓝</div>
+    <div class="final-sub reveal">Happy Children's Day, 我的602小仙女</div>
+  </section>
+
+</div>
+
+<!-- 海浪 -->
+<div class="waves">
+  <div class="wave">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path fill="rgba(26, 111, 181, 0.3)" d="M0,80 C360,20 720,140 1080,60 C1260,20 1380,80 1440,80 L1440,150 L0,150 Z"/>
+    </svg>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path fill="rgba(19, 64, 116, 0.3)" d="M0,90 C320,40 640,130 960,70 C1120,40 1280,100 1440,60 L1440,150 L0,150 Z"/>
+    </svg>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+      <path fill="rgba(10, 22, 40, 0.5)" d="M0,100 C240,60 480,120 720,80 C960,40 1200,110 1440,70 L1440,150 L0,150 Z"/>
+    </svg>
+  </div>
+</div>
+
+  <!-- 音乐播放器 -->
+  <div class="music-player">
+    <!--
+      把你的 mp3 音乐文件放到项目根目录，命名为 bgm.mp3
+      如果你用的文件名不同，修改下方 src 即可
+    -->
+    <audio id="bgmAudio" loop preload="auto" muted autoplay src="bgm.m4a"></audio>
+    <span class="music-tip">听一首夏天的风 🎵</span>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  </div>
+
+<script>
+// ===== 星空背景 =====
+const canvas = document.getElementById('stars-canvas');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function initStars() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 8000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 1.8 + 0.2,
+      speed: Math.random() * 0.5 + 0.1,
+      opacity: Math.random(),
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const time = Date.now() * 0.001;
+  stars.forEach(s => {
+    const flicker = 0.5 + 0.5 * Math.sin(time * s.speed + s.phase);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(180, 228, 247, ${flicker * 0.7})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+initStars();
+drawStars();
+window.addEventListener('resize', initStars);
+
+// ===== 飘浮的心 =====
+const heartEmojis = ['💕', '💙', '🦋', '✨', '💫', '🌊', '🐚', '💗', '💘', '🐠'];
+const heartsContainer = document.getElementById('floatingHearts');
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart-float';
+  heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+  heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 20000);
+}
+
+setInterval(createHeart, 1500);
+for (let i = 0; i < 5; i++) setTimeout(createHeart, i * 500);
+
+// ===== 点击烟花 =====
+document.addEventListener('click', (e) => {
+  createFirework(e.clientX, e.clientY);
+});
+
+function createFirework(x, y) {
+  const colors = ['#ff6b9d', '#79c2d0', '#b4e4f7', '#ffd700', '#1a6fb5', '#ff9ff3', '#48dbfb'];
+  const container = document.createElement('div');
+  container.className = 'firework';
+  container.style.left = x + 'px';
+  container.style.top = y + 'px';
+
+  for (let i = 0; i < 12; i++) {
+    const spark = document.createElement('div');
+    spark.className = 'spark';
+    const angle = (Math.PI * 2 / 12) * i;
+    const dist = 40 + Math.random() * 60;
+    spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+    spark.style.boxShadow = `0 0 6px ${spark.style.background}`;
+    container.appendChild(spark);
+  }
+
+  document.body.appendChild(container);
+  setTimeout(() => container.remove(), 1200);
+}
+
+// ===== 滚动显示 =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // 情书段落逐个显示
+      if (entry.target.querySelector('.letter-body')) {
+        const ps = entry.target.querySelectorAll('.letter-body p');
+        ps.forEach((p, i) => {
+          setTimeout(() => p.classList.add('visible'), i * 400);
+        });
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== 歌词高亮 =====
+const lyricLines = document.querySelectorAll('.lyric-line');
+let currentLyric = 0;
+
+function cycleLyrics() {
+  lyricLines.forEach(l => l.classList.remove('active'));
+  lyricLines[currentLyric].classList.add('active');
+  currentLyric = (currentLyric + 1) % lyricLines.length;
+}
+
+setInterval(cycleLyrics, 2500);
+cycleLyrics();
+
+// ===== 风的线条 =====
+const windContainer = document.getElementById('windLines');
+for (let i = 0; i < 8; i++) {
+  const line = document.createElement('div');
+  line.className = 'wind-line';
+  line.style.top = (10 + Math.random() * 80) + '%';
+  line.style.width = (100 + Math.random() * 200) + 'px';
+  line.style.animationDuration = (6 + Math.random() * 8) + 's';
+  line.style.animationDelay = Math.random() * 6 + 's';
+  windContainer.appendChild(line);
+}
+
+  // ===== 音乐播放器 =====
+  // 策略：页面加载时以 muted 自动播放，用户首次点击任意处时取消静音
+  let musicPlaying = true;  // autoplay 已启动，标记为播放中
+  let userUnlocked = false; // 用户是否已交互解锁声音
+  const bgmAudio = document.getElementById('bgmAudio');
+  bgmAudio.volume = 0.6;
+
+  const btn = document.getElementById('musicBtn');
+  btn.classList.add('playing');
+  btn.textContent = '🎶';
+
+  // 首次交互：取消静音，让音乐真正响起
+  function unlockAudio() {
+    if (userUnlocked) return;
+    userUnlocked = true;
+    bgmAudio.muted = false;
+    // 如果自动播放被浏览器完全阻止，手动 play
+    if (bgmAudio.paused) {
+      bgmAudio.play().catch(() => {});
+    }
+    document.removeEventListener('click', unlockAudio);
+    document.removeEventListener('touchstart', unlockAudio);
+  }
+  document.addEventListener('click', unlockAudio);
+  document.addEventListener('touchstart', unlockAudio);
+
+  function toggleMusic() {
+    musicPlaying = !musicPlaying;
+
+    if (musicPlaying) {
+      bgmAudio.muted = false;
+      bgmAudio.play().catch(() => {});
+      btn.classList.add('playing');
+      btn.textContent = '🎶';
+    } else {
+      bgmAudio.pause();
+      btn.classList.remove('playing');
+      btn.textContent = '🎵';
+    }
+  }
+
+  // ===== 照片轮播 =====
+  const slides = document.querySelectorAll('.gallery-slide');
+  const dots = document.querySelectorAll('.gallery-dot');
+  let currentSlide = 0;
+  let slideInterval = null;
+
+  function goToSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    if (slideInterval) clearInterval(slideInterval);
+    slideInterval = setInterval(nextSlide, 4000);
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % slides.length);
+  }
+
+  // 启动自动轮播
+  slideInterval = setInterval(nextSlide, 4000);
+</script>
+
+</body>
+</html>
